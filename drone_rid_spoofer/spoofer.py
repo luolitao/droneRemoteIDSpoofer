@@ -83,6 +83,7 @@ class DroneSpoofer:
         logging.getLogger().setLevel(level)
 
     def _send(self, drone: DroneState) -> None:
+        # logger.info(f"Send at {time.time():.3f} for {drone.serial.decode()}")
         with self._lock:
             counter = self._send_counters.get(drone.serial, 0)
             self._send_counters[drone.serial] = counter + 1

@@ -62,7 +62,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--wifi-beacon-interval", type=float, default=None,
                         help="Wi-Fi beacon transmission interval in seconds. "
                              "ASTM F3411-22 requires <0.2s (200 TUs) on most channels. "
-                             "Social channels (6, 149) have more lax requirements. (default: 0.1024)")
+                             "Social channels (6, 149) have more lax requirements. (default: 1.0)")
 
     args = parser.parse_args()
 
@@ -83,7 +83,7 @@ def load_config(path: str) -> dict:
 
 def create_backends(transport: str, interface: str, ble_adapter: str,
                     ble_interval_ms: int, wifi_ess: bool = False,
-                    wifi_channel: int = 6, wifi_beacon_interval: float = 0.1024,
+                    wifi_channel: int = 6, wifi_beacon_interval: float = 1.0,
                     nan_channel: int = 6) -> List[TransportBackend]:
     """Create transport backend instances based on configuration.
 

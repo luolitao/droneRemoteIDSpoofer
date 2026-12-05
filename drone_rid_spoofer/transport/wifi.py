@@ -28,7 +28,7 @@ class WifiBackend(TransportBackend):
     EXTENDED_SUPPORTED_RATES = b'\x0c\x12\x18\x24\x30\x48\x60\x6c'
 
     def __init__(self, interface: str, ess: bool = False, protocol_version: int = 2,
-                 channel: int = 6, beacon_interval: float = 0.1024):
+                 channel: int = 6, beacon_interval: float = 1.0):
         self.interface = interface
         self.ess = ess
         self.protocol_version = protocol_version
